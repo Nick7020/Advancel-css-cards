@@ -6,28 +6,65 @@
 html,body{
     height: 100%;
     width: 100%;
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
 }
 body{
     background-color: black;
     display: flex;
     justify-content: center;
-    align-items: center;
+    align-items:center;
 }
-@keyframes changeBackgroundColor{
+@property --rotate{
+    syntax:"<angle>";
+    initial-value: 0deg;
+    inherits: false;
+}
+@keyframes borderani {
     from{
-        background-color: white;
-        border-radius: 0px;
-        scale: 1;
+        --rotate:0deg;
     }
     to{
-        background-color: red;
-        border-radius: 50px;
-        scale: 0.5;
+        --rotate:360deg;
     }
 }
 .box{
-    height: 200px;
-    width: 400px;
-    background-color: white;
-    animation: changeBackgroundColor 2s infinite alternate;
+    max-width: 300px;
+    padding-inline: 10px;
+    padding-bottom: 10px;
+    color: rgb(245, 245, 245);
+    display: flex;
+    flex-direction: column;
+    gap:10px;
+    
+    border-radius: 20px;
+    background:linear-gradient(black)padding-box, 
+    conic-gradient(from var(--rotate),black,black,rgb(183, 14, 135),black)border-box;
+    border: 0px solid rgba(255, 255, 255, 0);
+    animation: borderani 5s;
+    animation-iteration-count: infinite;
+    animation-timing-function: linear;
+    animation-play-state: paused;
+    transition: all 0.4s linear;
+    text-shadow: 0 0 0px rgb(230, 15, 169);
+    
+
+}
+.box:hover{
+    animation-play-state: running;
+    border: 5px solid rgba(255, 255, 255, 0);
+    box-shadow: 0 0 50px rgb(183, 14, 135);
+    color: rgb(183, 14, 135);
+    text-shadow: 0 0 10px rgb(183, 14, 135);
+    
+}
+.box img{
+    width: 100%;;
+    border-radius: 20px;
+}
+.box h1{
+    padding-left: 4rem;
+
+}
+.box p{
+    padding-left: 2rem;
 }
